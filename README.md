@@ -172,3 +172,10 @@ Git提交信息：`fix: align continuation-page clearance and multiline heading 
 当前正式PDF共15页、隐名版12页；物理第7—8页为第一章，**第8页可看普通正文续页页首，第9页可看多行图题与表题**。正文续页首行基线99bp，图题和表题内部基线差13.65bp。已有核验通过。本轮仅改主样例内容及配套页数检查；`compare/07` 已更新。独立 `tests/multiline.pdf` 继续保留。
 
 Git提交信息：`docs: demonstrate flowing body text and multiline captions in thesis sample`。
+
+
+### 2026-12-02：英文封面日期去除逗号
+
+按用户要求，将 `template/tongjithesis.cfg` 中自动生成的英文日期由 `Month, Year` 改为 `Month Year`，月份与年份间保留普通词间空格。显式填写的 `edate` 按用户原文保留；此处修改的是自动日期默认格式。重新编译正式版与隐名版，直接检查英文封面日期文本及位置。
+
+Git提交信息：`fix: omit comma from English cover month and year`。
