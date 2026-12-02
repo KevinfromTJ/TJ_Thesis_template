@@ -179,3 +179,12 @@ Git提交信息：`docs: demonstrate flowing body text and multiline captions in
 按用户要求，将 `template/tongjithesis.cfg` 中自动生成的英文日期由 `Month, Year` 改为 `Month Year`，月份与年份间保留普通词间空格。显式填写的 `edate` 按用户原文保留；此处修改的是自动日期默认格式。重新编译正式版与隐名版，直接检查英文封面日期文本及位置。
 
 Git提交信息：`fix: omit comma from English cover month and year`。
+
+
+### 2026-12-02：中英文摘要关键词改为普通段落缩进
+
+按用户要求，中文“关键词：”及英文“Key Words:”段落统一与各自摘要正文一致：首行缩进两个汉字宽度24bp，自动换行后的续行顶格，不再对齐到关键词标签之后。本轮移除两处原有 `noindent` 与悬挂缩进，改为正常段落首行缩进；关键词标签字体、字号、20bp固定行距及摘要与关键词间距保持原配置。
+
+新增 `tests/keywords.tex` 两页中英核验样例，分别带足够长的摘要和关键词，自动换行不加手动断行；`build-2026.sh test` 同时编译该文件。PDF实测中文和英文关键词首行横坐标113.858bp、续行89.858bp，与摘要正文各自首行／续行起点一致。正式版、隐名版及回归文档重新编译并通过检查。
+
+[关键词换行核验PDF](template/output/texlive2026/tests/keywords.pdf)、[主论文PDF](template/output/texlive2026/thesis.pdf)。Git提交信息：`fix: align Chinese and English keyword paragraphs with abstract indentation`。页顶图表留白实验继续隔离，未应用。

@@ -691,7 +691,8 @@
   \tongji@cabstract
   \vskip12bp
   \setbox0=\hbox{{\bfseries\songti\tongji@ckeyword@title}}
-  \noindent\hangindent\wd0\hangafter1
+  \hangindent=0pt\hangafter=1
+  \indent
     \box0\tongji@ckeywords
   % \clearpage % Continuous electronic edition: no blank verso pages.  
   \begingroup
@@ -700,7 +701,8 @@
   \tongji@eabstract
   \vskip12bp
   \setbox0=\hbox{{\bfseries\tongji@ekeyword@title}}
-  \noindent\hangindent\wd0\hangafter1
+  \hangindent=0pt\hangafter=1
+  \indent
     \box0\tongji@ekeywords\par\clearpage
   \endgroup}
 

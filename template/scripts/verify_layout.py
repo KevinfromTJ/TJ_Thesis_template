@@ -176,7 +176,19 @@ for term in ('长图题','长表题'):
 continuation = [l for l in lines(multi[1]) if text(l).startswith('这是正文续页')]
 assert abs(baseline(continuation[0])-99)<0.03
 assert abs(baseline(continuation[1])-baseline(continuation[0])-20)<0.03
-for name in ['thesis','thesis_anonymous','spine','tests/layout','tests/multiline']:
+# Keyword paragraphs match abstract prose: first-line 24bp indent, no hanging indent.
+keyword_proof = pymupdf.open(out/'tests/keywords.pdf')
+assert len(keyword_proof)==2
+for page,label in zip(keyword_proof,('关键词：','Key Words:')):
+    ls = body(page)
+    start = next(i for i,l in enumerate(ls) if text(l).startswith(label))
+    keyword_lines = ls[start:]
+    assert len(keyword_lines)>=2
+    assert abs(keyword_lines[0]['spans'][0]['origin'][0]-left-24)<0.03
+    assert all(abs(l['spans'][0]['origin'][0]-left)<0.03 for l in keyword_lines[1:])
+    assert all(abs(baseline(b)-baseline(a)-20)<0.03
+               for a,b in zip(keyword_lines,keyword_lines[1:]))
+for name in ['thesis','thesis_anonymous','spine','tests/layout','tests/multiline','tests/keywords']:
     log = (out/f'{name}.log').read_text()
     assert not re.search(r'Overfull|Undefined control sequence|Missing character:|undefined references|undefined citations|headheight is too small|footskip is too small',log),name
 report = {'status':'PASS','geometry_mm':{k:round(values[k]*pt_to_mm,6) for k in expected_mm},
