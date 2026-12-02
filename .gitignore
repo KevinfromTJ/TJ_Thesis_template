@@ -38,3 +38,21 @@ __pycache__/
 
 # Fontconfig-generated directory identifier.
 **/.uuid
+
+# Only reviewed generic comparison artifacts may be tracked.
+# Real manuscripts and experiments using them must stay outside this repository.
+/compare/*
+!/compare/01_学校示例_Adobe_Word导出.pdf
+!/compare/02_LaTeX模板_XeLaTeX2026直接编译.pdf
+!/compare/03_Adobe与XeLaTeX_同内容摘录对照.pdf
+!/compare/04_Adobe与修订前后_页面布局对照.pdf
+!/compare/05_Adobe与上游样例及修订版.pdf
+!/compare/06_上游CS仓库自带样例.pdf
+!/compare/07_学术版_学校与修订版对照.pdf
+!/compare/08_图表与题注间距_修订前后对照.pdf
+!/compare/09_二级节标题与目录引导点_修订前后.pdf
+!/compare/README.md
+!/compare/make_academic_comparison.py
+!/compare/make_float_gap_comparison.py
+!/compare/make_heading_toc_comparison.py
+!/compare/学校原始示例.doc

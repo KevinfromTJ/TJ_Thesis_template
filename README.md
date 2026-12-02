@@ -1,5 +1,7 @@
 # 同济大学研究生学位论文模板：核对与修订版
 
+**版本管理范围：本仓库仅保存通用模板、学校参考资料和虚构排版示例。真实论文正文、完整或节选的论文PDF、使用真实稿件生成的对照文件及提取内容均不得提交到本仓库。**
+
 **当前版本（2026-11-17）：学术学位，中文封面→英文封面→书脊，无空白页；章标题使用紧凑的“第1章”。** [最新PDF](template/output/texlive2026/thesis.pdf)。以下2026-11-11留档作为历史记录保留。
 
 **2026-11-11 更正：不再使用 LibreOffice 转换结果校准。当前以你提供的 Adobe/Word PDF 为视觉基准；此前封面、声明页和标题位置已重新修订。**
@@ -188,3 +190,8 @@ Git提交信息：`fix: omit comma from English cover month and year`。
 新增 `tests/keywords.tex` 两页中英核验样例，分别带足够长的摘要和关键词，自动换行不加手动断行；`build-2026.sh test` 同时编译该文件。PDF实测中文和英文关键词首行横坐标113.858bp、续行89.858bp，与摘要正文各自首行／续行起点一致。正式版、隐名版及回归文档重新编译并通过检查。
 
 [关键词换行核验PDF](template/output/texlive2026/tests/keywords.pdf)、[主论文PDF](template/output/texlive2026/thesis.pdf)。Git提交信息：`fix: align Chinese and English keyword paragraphs with abstract indentation`。页顶图表留白实验继续隔离，未应用。
+
+
+### 2026-12-02：收紧版本管理范围
+
+已移除不属于通用模板的私有审阅材料，并重写相关历史；保留后续通用模板修正。比较目录采用显式允许清单，新增实验目录默认忽略。今后涉及真实论文的审阅在仓库之外处理，不将私有内容或其派生文件作为模板证据归档。
